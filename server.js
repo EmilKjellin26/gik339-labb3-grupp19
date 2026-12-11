@@ -91,3 +91,20 @@ app.post('/tasks', (req, res) => {
 
   res.status(201).json(task);
 });
+
+// Uppgift 4
+app.get('/tasks/:id', (req, res) => {
+  const id = req.params.id;
+  const task = tasks.find(task => task.id === id);
+
+  if(!task) {
+    return res.sendStatus(404);
+  }
+
+  res.status(200).json(task);
+
+
+
+
+});
+
