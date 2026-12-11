@@ -59,3 +59,11 @@ const tasks = []; // ändra inte namnet på denna variabel
  * Servern ska svara med den task som hittas, eller med en lämplig felkod om ingen task med det id:t finns.
  *
  * Skriv din kod här nedanför: ** */
+
+// Uppgift 1 av Emil
+const express = requre('express');
+const app  = express();
+
+app.use(express.json());
+
+app.listen(PORT);
