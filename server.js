@@ -102,9 +102,5 @@ app.get('/tasks/:id', (req, res) => {
   }
 
   res.status(200).json(task);
-
-
-
-
 });
 
