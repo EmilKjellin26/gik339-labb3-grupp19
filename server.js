@@ -61,7 +61,7 @@ const tasks = []; // ändra inte namnet på denna variabel
  * Skriv din kod här nedanför: ** */
 
 // Uppgift 1 av Emil
-const express = requre('express');
+const express = require('express');
 const app  = express();
 
 app.use(express.json());
