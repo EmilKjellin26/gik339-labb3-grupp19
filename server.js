@@ -60,10 +60,34 @@ const tasks = []; // ändra inte namnet på denna variabel
  *
  * Skriv din kod här nedanför: ** */
 
-// Uppgift 1 av Emil
+// Uppgift 1
 const express = require('express');
 const app  = express();
 
 app.use(express.json());
 
 app.listen(PORT);
+
+//Uppgift 2
+app.get('/tasks', (req,res) => {
+  res.status(200).json(tasks);
+});
+
+// Uppgift 3
+app.post('/tasks', (req, res) => {
+  const {title,dueDate} = req.body;
+
+  if (!title) {
+      return res.sendStatus(422);
+  }
+  
+  const task = {
+      id:nextId(),
+      title: title,
+      dueDate: dueDate,
+      done: false
+  };
+  tasks.push(task);
+
+  res.status(201).json(task);
+});
